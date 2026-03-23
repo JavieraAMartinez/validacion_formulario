@@ -1,0 +1,66 @@
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body{
+  font-family: Helvetica;
+  font-size: 16px;
+  line-height: 24px;
+  color: #333;
+}
+
+.ancho{
+  max-width: 1200px;
+  margin: auto;
+  border: 1px red solid;
+}
+
+.margen{
+  padding: 15px;
+}
+
+.centrar{
+  text-align: center;
+}
+
+.caja{
+  margin-top: 20px;
+}
+
+.btn_rojo{
+  background-color: #800000;
+  color: white;
+  border-radius: 40px;
+  border: 0;
+  padding: 10px 30px;
+}
+.campo{
+  padding:12px;
+  border:1px solid #ccc;
+  border-radius:10px;
+  margin-bottom:15px;
+  font-family: Helvetica;
+}
+
+.mitad{
+  width:48%;
+  display:inline-block;
+}
+
+.completo{
+  width:100%;
+  display:block;
+}
+
+.contacto_formulario{
+  width:90%;
+  background:#f2f2f2;
+  padding:30px;
+  border-radius:20px;
+}
+
+.caja1{
+  margin-top: 20px;
+}

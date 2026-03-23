@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="estilito.css">
+   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <title>Form</title>
+</head>
+<body>
+  <div class="ancho centrar">
+    <h1>VALIDACION DE ELEMENTOS DE FORMULARIO</h1>
+  </div>
+  <br><br>
+  <div class="contacto_formulario ancho centrar">
+    <h2>DATOS ALUMNO:</h2>
+
+    <form name="formcontacto" action="loquesea.php" method="GET" id="formcontacto">
+
+      <input type="text" placeholder="Nombre" class="campo mitad" id="nombre">
+      <br>
+      <input type="email" placeholder="Escribe tu email" class="campo mitad" id="email">
+      <br><br>
+      <h2>ACTIVIDADES EXTRAESCOLARES</h2>
+  <input type="checkbox" id="curso1" class="caja1" value="deporte" name="curso1">
+  <label for="curso1">Deporte (futbol, beisbol, basketball, volibol)</label>
+  <br>
+  <input type="checkbox" id="curso2" class="caja1" value="club" name="curso2">
+  <label for="curso1">Club de programacion</label>
+  <br>
+  <input type="checkbox" id="curso3" class="caja1" value="capitulo" name="curso3">
+  <label for="curso1">Capitulo de sistemas</label>
+      <br><br>
+  <h2>DOMINIO DEL IDIOMA INGLES</h2>
+  <input type="radio" id="avanzado" class="caja" name="dominio" value="avanzado">
+  <label for="avanzado">Avanzado</label>
+  <br>
+  <input type="radio" id="intermedio" class="caja" name="dominio" value="intermedio">
+  <label for="intermedio">Intermedio</label>
+  <br>
+  <input type="radio" id="basico" class="caja" name="dominio" value="basico">
+  <label for="basico">Basico</label>
+  <br><br>
+
+  <select name="unidades" id="unidades" class="campo mitad">
+    <option value="">Selecciona una opcion</option>
+    <option value="unidad1">Unidad 1</option>
+    <option value="unidad2">Unidad 2</option>
+    <option value="unidad3">Unidad 3</option>
+    <option value="Proyectfinal">Proyecto final</option>
+  </select>
+
+  <br><br><br>
+    <button type="button" id="btn_validar" class="btn_rojo">Validar Elementos</button>
+    </form>
+    </div>
+    <script>
+      $(document).ready(function (){
+        $("#btn_validar").click(function (){
+          let nombre = $("#nombre").val().trim();
+          let email = $("#email").val().trim();
+          let unidades = $("#unidades").val();
+          let expresionCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          if(nombre === '') {
+            alert("No escribiste tu nombre");
+            $("#nombre").focus();
+            return false;
+          }
+          if(email === '') {
+            alert("No escribiste tu email");
+            $("#email").focus();
+            return false;
+          }
+          if(!expresionCorreo.test(email)){
+            alert("Escribe un email valido")
+            $("#email").focus();
+            return false;
+          }
+          if(!$(".caja1").is(":checked")){
+            alert("Debes seleccionar al menos una activad extraescolar");
+            $(".caja1").first().focus();
+            return false;
+          }
+          if(!$(".caja").is(":checked")){
+            alert("Debes seleccionar al menos un nivel de ingles");
+            $(".caja").first().focus();
+            return false;
+          }
+          if(unidades ===''){
+            alert("Debes seleccionar una opcion en unidades");
+            $("#unidades").focus();
+            return false;
+          }
+          $("#formcontacto")[0].submit();
+
+        });
+      });
+    </script>
+</body>
+</html>
